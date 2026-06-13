@@ -1,0 +1,74 @@
+# =============================================================================
+# MAIN APPLICATION CONFIG
+# =============================================================================
+
+app:
+  name: "kronos-forecast"
+  version: "0.2.0"
+  environment: "development"
+  debug: true
+
+data:
+  raw_path: "datasets/raw"
+  processed_path: "datasets/processed"
+  file_pattern: "*.csv"
+  context_length: 256
+  prediction_horizon: 12
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+features:
+  compute_returns: true
+  compute_atr: true
+  compute_volatility: true
+  compute_wick_ratios: true
+  compute_sessions: true
+  atr_period: 14
+  volatility_window: 20
+
+model:
+  name: "kronos"
+  path: "models/kronos"
+  device: "auto"
+  dtype: "float16"
+  hub_id: "NeoQuasar/Kronos-base"
+  tokenizer_hub_id: "NeoQuasar/Kronos-Tokenizer-base"
+  use_cache: true
+
+inference:
+  context_length: 256
+  prediction_horizon: 12
+  batch_size: 1
+  temperature: 1.0
+  top_k: 50
+  top_p: 0.95
+  num_samples: 1
+  max_context: 512
+  clip: 5
+  use_amp: true
+
+paths:
+  logs: "logs"
+  predictions: "outputs/predictions"
+  metrics: "outputs/metrics"
+  checkpoints: "checkpoints"
+
+logging:
+  level: "INFO"
+  format: "json"
+  file_retention_days: 30
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  workers: 1
+  cors_origins: ["http://localhost:8000", "http://127.0.0.1:8000"]
+
+live:
+  enabled: false
+  source: "mock"
+  symbol: "XAUUSD"
+  timeframe: "M5"
+  poll_interval: 5
+  num_trajectories: 25
